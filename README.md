@@ -101,3 +101,7 @@ Every circuit is simulated locally with Qiskit Aer. Nothing is sent anywhere exc
 **Abhishek Amarvalli** — B.Tech computer science student exploring quantum software with Qiskit.
 
 [GitHub](https://github.com/AbhishekAmarvalli) · [LinkedIn](https://www.linkedin.com/in/abhishekamarvalli) · [Live app](https://quantum-playground.streamlit.app)
+
+## License
+
+MIT - see [LICENSE](./LICENSE).
