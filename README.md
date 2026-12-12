@@ -2,13 +2,12 @@
 
 > Build quantum circuits. Hunt treasure with Grover's algorithm. Free, in your browser.
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://quantum-playground.streamlit.app)
-
-**Live app (Vercel): <https://quantumplayground.vercel.app>**
-
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://quantum-playground.streamlit.app) **Streamlit mirror: <https://quantum-playground.streamlit.app>**
+**Live app:** <https://quantumplayground.vercel.app>
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAbhishekAmarvalli%2Fquantum-playground)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://quantum-playground.streamlit.app)
+
+**Streamlit mirror:** <https://quantum-playground.streamlit.app>
 
 The app is also a static Next.js build that runs on Vercel, Netlify or any static host with no Python backend. Click the button above to deploy your own copy in one click (free). Every push to `main` now auto-deploys to the live URL above.
 
