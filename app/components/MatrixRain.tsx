@@ -2,53 +2,64 @@
 
 import { useEffect } from "react";
 
-/** Matrix rain background, ported from the Streamlit build. */
+/** Subtle terracotta particle background, suited to the light OS Visualized palette. */
 export default function MatrixRain() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const canvas = document.createElement("canvas");
-    canvas.id = "matrix-rain";
+    canvas.id = "quantum-noise";
+    canvas.style.cssText =
+      "position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.35";
     document.body.insertBefore(canvas, document.body.firstChild);
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const fontSize = 16;
-    let drops: number[] = [];
+    let width = 0;
+    let height = 0;
+    const particles: { x: number; y: number; vx: number; vy: number; life: number }[] = [];
 
     const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      drops = Array.from(
-        { length: Math.floor(canvas.width / fontSize) },
-        () => Math.random() * (canvas.height / fontSize),
-      );
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      particles.length = 0;
+      for (let i = 0; i < Math.floor((width * height) / 12000); i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          life: Math.random(),
+        });
+      }
     };
     resize();
-
-    const chars = "01|0>|1>psiphi".split("");
-    let timer = 0;
+    window.addEventListener("resize", resize);
 
     const draw = () => {
-      ctx.fillStyle = "rgba(0,0,0,0.08)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#00ff41";
-      ctx.font = `${fontSize}px monospace`;
-      for (let i = 0; i < drops.length; i++) {
-        const ch = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillText(ch, i * fontSize, drops[i] * fontSize);
-        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-        drops[i]++;
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.002;
+        if (p.life <= 0) {
+          p.x = Math.random() * width;
+          p.y = Math.random() * height;
+          p.life = 1;
+        }
+        const alpha = Math.max(0, p.life);
+        ctx.fillStyle = `rgba(168, 81, 40, ${alpha * 0.5})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1.2, 0, Math.PI * 2);
+        ctx.fill();
       }
-      timer = window.setTimeout(draw, 50);
+      window.setTimeout(draw, 30);
     };
-    timer = window.setTimeout(draw, 50);
+    draw();
 
-    window.addEventListener("resize", resize);
     return () => {
       window.removeEventListener("resize", resize);
-      window.clearTimeout(timer);
       canvas.remove();
     };
   }, []);

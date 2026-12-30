@@ -5,7 +5,7 @@ import { type Counts, sortedCounts } from "@/lib/quantum";
 
 type Props = { counts: Counts; height?: number; label?: string };
 
-/** Neon probability histogram, same look as the matplotlib version. */
+/** Terracotta probability histogram, matching the OS Visualized palette. */
 export default function Histogram({ counts, height = 300, label = "Result histogram" }: Props) {
   const rawId = useId();
   const gid = `glow${rawId.replace(/[^a-zA-Z0-9]/g, "")}`;
@@ -44,7 +44,7 @@ export default function Histogram({ counts, height = 300, label = "Result histog
         </filter>
       </defs>
 
-      <rect x={0} y={0} width={W} height={H} fill="#000000" />
+      <rect x={0} y={0} width={W} height={H} fill="#ffffff" />
 
       {ticks.map((t) => (
         <g key={t}>
@@ -53,10 +53,10 @@ export default function Histogram({ counts, height = 300, label = "Result histog
             x2={W - padR}
             y1={y(t)}
             y2={y(t)}
-            stroke="rgba(0,255,65,0.18)"
+            stroke="rgba(168, 81, 40, 0.18)"
             strokeDasharray="2 4"
           />
-          <text x={padL - 8} y={y(t) + 4} fill="#00b32d" fontSize="10" textAnchor="end">
+          <text x={padL - 8} y={y(t) + 4} fill="#c06a40" fontSize="10" textAnchor="end">
             {Math.round(t * 100)}%
           </text>
         </g>
@@ -65,7 +65,7 @@ export default function Histogram({ counts, height = 300, label = "Result histog
       <text
         x={14}
         y={padT + plotH / 2}
-        fill="#00ff41"
+        fill="#a85128"
         fontSize="10"
         textAnchor="middle"
         transform={`rotate(-90 14 ${padT + plotH / 2})`}
@@ -84,15 +84,15 @@ export default function Histogram({ counts, height = 300, label = "Result histog
               y={by}
               width={barW}
               height={Math.max(1, padT + plotH - by)}
-              fill="#00ff41"
-              stroke="#9dffb5"
+              fill="#a85128"
+              stroke="#f6c7a8"
               strokeWidth="1.2"
               filter={`url(#${gid})`}
             />
             <text
               x={bx + barW / 2}
               y={Math.max(padT + 10, by - 6)}
-              fill="#9dffb5"
+              fill="#e39c74"
               fontSize="10"
               textAnchor="middle"
             >
@@ -101,7 +101,7 @@ export default function Histogram({ counts, height = 300, label = "Result histog
             <text
               x={bx + barW / 2}
               y={H - padB + 20}
-              fill="#b6ffc8"
+              fill="#1d1c1b"
               fontSize="12"
               textAnchor="middle"
             >
@@ -111,8 +111,8 @@ export default function Histogram({ counts, height = 300, label = "Result histog
         );
       })}
 
-      <line x1={padL} x2={W - padR} y1={padT + plotH} y2={padT + plotH} stroke="#00ff41" />
-      <line x1={padL} x2={padL} y1={padT} y2={padT + plotH} stroke="#00ff41" />
+      <line x1={padL} x2={W - padR} y1={padT + plotH} y2={padT + plotH} stroke="#a85128" />
+      <line x1={padL} x2={padL} y1={padT} y2={padT + plotH} stroke="#a85128" />
     </svg>
   );
 }

@@ -94,14 +94,25 @@ export default function Lab() {
 
   return (
     <>
-      <h2>&gt; CIRCUIT LAB</h2>
+      <h2>&gt; Circuit Lab</h2>
+      <p className="small" style={{ marginBottom: "1.2rem" }}>
+        Assemble gates one per line, run the simulator, and inspect the output.
+      </p>
       <div className="lab-grid">
         <div className="stack">
-          <div>
-            <label className="field" htmlFor="preset">
-              Preset
-            </label>
-            <select id="preset" value={preset} onChange={(e) => loadPreset(e.target.value)}>
+          <div className="card padded">
+            <div className="field">Preset</div>
+            <select
+              className="btn--ghost"
+              style={{
+                width: "100%",
+                height: "auto",
+                padding: "0.55rem 0.6rem",
+                background: "#fff",
+              }}
+              value={preset}
+              onChange={(e) => loadPreset(e.target.value)}
+            >
               {Object.keys(PRESETS).map((name) => (
                 <option key={name} value={name}>
                   {name}
@@ -110,12 +121,9 @@ export default function Lab() {
             </select>
           </div>
 
-          <div>
-            <label className="field" htmlFor="qubits">
-              Qubits: {nQubits}
-            </label>
+          <div className="card padded" style={{ marginTop: "1rem" }}>
+            <div className="field">Qubits: {nQubits}</div>
             <input
-              id="qubits"
               type="range"
               min={1}
               max={3}
@@ -125,12 +133,20 @@ export default function Lab() {
             />
           </div>
 
-          <div>
-            <p className="small">ADD A GATE</p>
-            <label className="field" htmlFor="target1">
-              Target qubit
-            </label>
-            <select id="target1" value={t1} onChange={(e) => setTarget1(Number(e.target.value))}>
+          <div className="card padded" style={{ marginTop: "1rem" }}>
+            <p className="small">Add a gate</p>
+            <div className="field">Target qubit</div>
+            <select
+              className="btn--ghost"
+              style={{
+                width: "100%",
+                height: "auto",
+                padding: "0.55rem 0.6rem",
+                background: "#fff",
+              }}
+              value={t1}
+              onChange={(e) => setTarget1(Number(e.target.value))}
+            >
               {qopts.map((q) => (
                 <option key={q} value={q}>
                   q{q}
@@ -139,21 +155,25 @@ export default function Lab() {
             </select>
             <div className="gate-row" style={{ marginTop: "0.5rem" }}>
               {ONE_QUBIT.map((g) => (
-                <button className="btn" key={g} onClick={() => appendLine(`${g} ${t1}`)}>
+                <button className="btn btn--ghost" key={g} onClick={() => appendLine(`${g} ${t1}`)}>
                   {g.toUpperCase()}
                 </button>
               ))}
             </div>
           </div>
 
-          <div>
+          <div className="card padded" style={{ marginTop: "1rem" }}>
             <div className="grid-2">
               <div>
-                <label className="field" htmlFor="control">
-                  Control qubit
-                </label>
+                <div className="field">Control qubit</div>
                 <select
-                  id="control"
+                  className="btn--ghost"
+                  style={{
+                    width: "100%",
+                    height: "auto",
+                    padding: "0.55rem 0.6rem",
+                    background: "#fff",
+                  }}
                   value={c2}
                   onChange={(e) => setControl(Number(e.target.value))}
                 >
@@ -165,11 +185,15 @@ export default function Lab() {
                 </select>
               </div>
               <div>
-                <label className="field" htmlFor="target2">
-                  2-qubit target
-                </label>
+                <div className="field">2-qubit target</div>
                 <select
-                  id="target2"
+                  className="btn--ghost"
+                  style={{
+                    width: "100%",
+                    height: "auto",
+                    padding: "0.55rem 0.6rem",
+                    background: "#fff",
+                  }}
                   value={t2}
                   onChange={(e) => setTarget2(Number(e.target.value))}
                 >
@@ -184,7 +208,7 @@ export default function Lab() {
             <div className="gate-row three" style={{ marginTop: "0.5rem" }}>
               {TWO_QUBIT.map((g) => (
                 <button
-                  className="btn"
+                  className="btn btn--ghost"
                   key={g}
                   disabled={nQubits < 2}
                   onClick={() => appendLine(`${g} ${c2} ${t2}`)}
@@ -195,57 +219,57 @@ export default function Lab() {
             </div>
           </div>
 
-          <div className="grid-2">
-            <button className="btn" onClick={undo} disabled={!text.trim()}>
-              UNDO LAST
-            </button>
-            <button className="btn" onClick={() => setText("")} disabled={!text.trim()}>
-              CLEAR
-            </button>
+          <div className="card padded" style={{ marginTop: "1rem" }}>
+            <div className="grid-2">
+              <button className="btn btn--ghost" onClick={undo} disabled={!text.trim()}>
+                Undo Last
+              </button>
+              <button className="btn btn--ghost" onClick={() => setText("")} disabled={!text.trim()}>
+                Clear
+              </button>
+            </div>
+            <div className="grid-2" style={{ marginTop: "0.8rem" }}>
+              <button
+                className="btn btn--ghost"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(text);
+                    setCopied(true);
+                    window.setTimeout(() => setCopied(false), 1400);
+                  } catch {
+                    setCopied(false);
+                  }
+                }}
+                disabled={!text.trim()}
+              >
+                {copied ? "Copied ✓" : "Copy Circuit"}
+              </button>
+              <button
+                className="btn btn--ghost"
+                onClick={() => {
+                  const chosen = PRESETS[preset];
+                  if (chosen) {
+                    setNQubits(chosen.n);
+                    setText(chosen.text);
+                  }
+                }}
+              >
+                Reset to Preset
+              </button>
+            </div>
           </div>
 
-          <div className="grid-2">
-            <button
-              className="btn"
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(text);
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 1400);
-                } catch {
-                  setCopied(false);
-                }
-              }}
-              disabled={!text.trim()}
-            >
-              {copied ? "COPIED ✓" : "COPY CIRCUIT"}
-            </button>
-            <button
-              className="btn"
-              onClick={() => {
-                const chosen = PRESETS[preset];
-                if (chosen) {
-                  setNQubits(chosen.n);
-                  setText(chosen.text);
-                }
-              }}
-            >
-              RESET TO PRESET
-            </button>
-          </div>
-
-          <div>
-            <label className="field" htmlFor="circuit">
+          <div className="card padded" style={{ marginTop: "1rem" }}>
+            <div className="field">
               Circuit text (editable, one gate per line)
               <span className="small" style={{ marginLeft: "0.6rem", textTransform: "none" }}>
                 {text.split(/\r?\n/).filter((l) => l.trim()).length} gate(s)
               </span>
-            </label>
+            </div>
             <textarea
-              id="circuit"
-              value={text}
               spellCheck={false}
               aria-describedby="circuit-help"
+              value={text}
               onChange={(e) => setText(e.target.value)}
             />
             <p id="circuit-help" className="small" style={{ marginTop: "0.35rem" }}>
@@ -254,12 +278,16 @@ export default function Lab() {
             </p>
           </div>
 
-          <div>
-            <label className="field" htmlFor="shots">
-              Shots
-            </label>
+          <div className="card padded" style={{ marginTop: "1rem" }}>
+            <div className="field">Shots</div>
             <select
-              id="shots"
+              className="btn--ghost"
+              style={{
+                width: "100%",
+                height: "auto",
+                padding: "0.55rem 0.6rem",
+                background: "#fff",
+              }}
               value={shots}
               onChange={(e) => setShots(Number(e.target.value))}
             >
@@ -273,7 +301,7 @@ export default function Lab() {
         </div>
 
         <div className="stack" aria-live="polite" aria-atomic="false">
-          <p className="small">LIVE RESULT</p>
+          <p className="small">Live result</p>
 
           {result.kind === "empty" && (
             <div className="note">Pick a preset or click a gate to start.</div>
@@ -285,18 +313,20 @@ export default function Lab() {
 
           {result.kind === "ok" && (
             <>
-              <CircuitDiagram circuit={result.circuit} />
+              <div className="card padded">
+                <CircuitDiagram circuit={result.circuit} />
+              </div>
               <Histogram
                 counts={result.counts}
                 label={`Measurement results for ${shots} shots`}
               />
-              <div className="card">
-                <h4>WHAT JUST HAPPENED</h4>
+              <div className="card padded">
+                <h4>What Just Happened</h4>
                 <p>{explain(result.circuit, result.counts, shots)}</p>
               </div>
 
-              <a className="btn wide" href={card} download="quantum_run_card.png">
-                ⬇ DOWNLOAD RUN CARD (PNG)
+              <a className="btn btn--primary wide" href={card} download="quantum_run_card.png">
+                ⬇ Download Run Card (PNG)
               </a>
               {card && (
                 <img className="run-image" src={card} alt="Run card for this simulation" />
@@ -304,7 +334,7 @@ export default function Lab() {
               <p className="caption">Run card (simulator) — screenshot of this run</p>
 
               <details className="expander">
-                <summary>LEARN MORE: THE MATH</summary>
+                <summary>Learn More: The Math</summary>
                 <p>
                   The state is a sum of amplitude × basis state. Probability is the amplitude
                   squared. Qubit 0 is the RIGHTMOST bit, as in Qiskit.

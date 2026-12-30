@@ -72,7 +72,7 @@ export default function Game() {
 
   return (
     <>
-      <h2>&gt; GROVER&apos;S TREASURE HUNT</h2>
+      <h2>&gt; Grover&apos;s Treasure Hunt</h2>
       <p>
         A treasure is hidden in one box. Click boxes to find it. Then Grover&apos;s quantum search
         algorithm finds it too, and we compare.
@@ -80,8 +80,8 @@ export default function Game() {
 
       <div className="radio-row" role="radiogroup" aria-label="Difficulty">
         {[
-          ["2", "2 qubits · 4 boxes"],
-          ["3", "3 qubits · 8 boxes"],
+          ["2", "2 qubits &middot; 4 boxes"],
+          ["3", "3 qubits &middot; 8 boxes"],
         ].map(([value, label]) => (
           <label key={value}>
             <input
@@ -97,9 +97,7 @@ export default function Game() {
 
       {!game.done ? (
         <>
-          <p>
-            <strong>Pick a box:</strong>
-          </p>
+          <p><strong>Pick a box:</strong></p>
           <div className="box-grid">
             {boxes.map((b) => {
               const opened = game.opened.includes(b);
@@ -117,8 +115,8 @@ export default function Game() {
               );
             })}
           </div>
-          <button className="btn" onClick={() => setGame((p) => ({ ...p, done: true }))}>
-            ASK THE QUANTUM COMPUTER
+          <button className="btn btn--ghost" onClick={() => setGame((p) => ({ ...p, done: true }))}>
+            Ask the Quantum Computer
           </button>
           <p className="caption">Guesses so far: {game.guesses}</p>
         </>
@@ -143,8 +141,8 @@ export default function Game() {
 
           {grover && (
             <>
-              <div className="card">
-                <h4>RESULT</h4>
+              <div className="card padded">
+                <h4>Result</h4>
                 <p>
                   {game.found
                     ? `You found it in ${game.guesses} guess(es).`
@@ -156,15 +154,15 @@ export default function Game() {
               </div>
               <Histogram counts={grover.counts} label="Grover measurement results" />
               <button
-                className="btn"
+                className="btn btn--ghost"
                 style={{ marginTop: "0.8rem" }}
                 onClick={() => setGame((p) => newRound(p.n))}
               >
-                ▶ NEW ROUND
+                ▶ New Round
               </button>
 
               <details className="expander">
-                <summary>LEARN MORE: WHY GROVER IS FASTER</summary>
+                <summary>Learn More: Why Grover Is Faster</summary>
                 <p>
                   Searching N unsorted items takes about N/2 guesses classically but only about
                   (π/4)·√N oracle calls with Grover. Here N = {N}, so {grover.calls} call(s). The

@@ -54,7 +54,7 @@ export default function CircuitDiagram({ circuit }: { circuit: Circuit }) {
       >
         {Array.from({ length: nQubits }, (_, q) => (
           <g key={`wire${q}`}>
-            <text x={10} y={yOf(q) + 4} fill="#00b32d" fontSize="11">
+            <text x={10} y={yOf(q) + 4} fill="#c06a40" fontSize="11">
               q{q}
             </text>
             <line
@@ -62,10 +62,10 @@ export default function CircuitDiagram({ circuit }: { circuit: Circuit }) {
               x2={W - 12}
               y1={yOf(q)}
               y2={yOf(q)}
-              stroke="rgba(0,255,65,0.65)"
+              stroke="rgba(168, 81, 40, 0.55)"
               strokeWidth="1.2"
             />
-            <text x={W - 8} y={yOf(q) + 4} fill="#00b32d" fontSize="10">
+            <text x={W - 8} y={yOf(q) + 4} fill="#a85128" fontSize="10">
               |0&gt;
             </text>
           </g>
@@ -85,13 +85,13 @@ export default function CircuitDiagram({ circuit }: { circuit: Circuit }) {
                   width={gateW}
                   height={gateH}
                   rx="4"
-                  fill="#020a02"
-                  stroke="#00ff41"
+                  fill="#fff"
+                  stroke="#a85128"
                 />
                 <text
                   x={cx}
                   y={yOf(a) + 4}
-                  fill="#00ff41"
+                  fill="#a85128"
                   fontSize="12"
                   textAnchor="middle"
                 >
@@ -109,7 +109,7 @@ export default function CircuitDiagram({ circuit }: { circuit: Circuit }) {
                   x2={cx}
                   y1={yOf(a)}
                   y2={yOf(b)}
-                  stroke="#00ff41"
+                  stroke="#a85128"
                   strokeWidth="1.4"
                 />
                 {[a, b].map((q) => (
@@ -119,7 +119,7 @@ export default function CircuitDiagram({ circuit }: { circuit: Circuit }) {
                       x2={cx + 7}
                       y1={yOf(q) - 7}
                       y2={yOf(q) + 7}
-                      stroke="#00ff41"
+                      stroke="#a85128"
                       strokeWidth="1.8"
                     />
                     <line
@@ -127,7 +127,7 @@ export default function CircuitDiagram({ circuit }: { circuit: Circuit }) {
                       x2={cx + 7}
                       y1={yOf(q) + 7}
                       y2={yOf(q) - 7}
-                      stroke="#00ff41"
+                      stroke="#a85128"
                       strokeWidth="1.8"
                     />
                   </g>
@@ -145,11 +145,11 @@ export default function CircuitDiagram({ circuit }: { circuit: Circuit }) {
                 x2={cx}
                 y1={Math.min(...op.qubits.map(yOf))}
                 y2={Math.max(...op.qubits.map(yOf))}
-                stroke="#00ff41"
+                stroke="#a85128"
                 strokeWidth="1.4"
               />
               {controls.map((q) => (
-                <circle key={q} cx={cx} cy={yOf(q)} r="4.5" fill="#00ff41" />
+                <circle key={q} cx={cx} cy={yOf(q)} r="4.5" fill="#a85128" />
               ))}
               <rect
                 x={cx - gateW / 2}
@@ -157,13 +157,13 @@ export default function CircuitDiagram({ circuit }: { circuit: Circuit }) {
                 width={gateW}
                 height={gateH}
                 rx="4"
-                fill="#020a02"
-                stroke="#00ff41"
+                fill="#fff"
+                stroke="#a85128"
               />
               <text
                 x={cx}
                 y={yOf(target) + 4}
-                fill="#00ff41"
+                fill="#a85128"
                 fontSize="12"
                 textAnchor="middle"
               >

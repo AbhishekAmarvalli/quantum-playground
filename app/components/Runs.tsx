@@ -44,7 +44,7 @@ export default function Runs() {
 
   return (
     <>
-      <h2>&gt; HARDWARE RUNS</h2>
+      <h2>&gt; Hardware Runs</h2>
       <p>
         Result cards and dashboard screenshots captured while jobs ran on a real IBM quantum
         computer. These are saved images: this app never contacts IBM.
@@ -65,7 +65,7 @@ export default function Runs() {
               key={key}
               role="tab"
               aria-selected={filter === key}
-              className={filter === key ? "btn primary" : "btn"}
+              className={`btn ${filter === key ? "btn--primary" : "btn--ghost"}`}
               onClick={() => setFilter(key)}
             >
               {label}
@@ -83,8 +83,8 @@ export default function Runs() {
 
       {visibleHardware.map((m) => (
         <div key={m.image} style={{ marginBottom: "1.4rem" }}>
-          <div className="card">
-            <h4>{m.kind === "dashboard" ? "DASHBOARD SCREENSHOT" : "RUN CARD"}</h4>
+          <div className="card padded">
+            <h4>{m.kind === "dashboard" ? "Dashboard Screenshot" : "Run Card"}</h4>
             <p className="small">
               backend {m.backend ?? "?"} | job {m.job_id ?? "?"} | {m.timestamp ?? ""}
             </p>
@@ -96,9 +96,9 @@ export default function Runs() {
 
       {visibleDemos.map((m) => (
         <div key={m.image} style={{ marginTop: "1.8rem" }}>
-          <h3>&gt; SIMULATOR EXAMPLE — NOT IBM HARDWARE</h3>
-          <div className="card card-demo">
-            <h4>SIMULATED EXAMPLE</h4>
+          <h3>&gt; Simulator Example — Not IBM Hardware</h3>
+          <div className="card padded">
+            <h4>Simulated Example</h4>
             <p className="small">
               source {m.backend ?? "?"} | job {m.job_id ?? "none"} | {m.timestamp ?? ""}
             </p>
@@ -112,7 +112,7 @@ export default function Runs() {
       ))}
 
       <details className="expander" style={{ marginTop: "1.6rem" }}>
-        <summary>HOW TO ADD A REAL IBM RUN</summary>
+        <summary>How to Add a Real IBM Run</summary>
         <p>
           1. Run <code>notebooks/03_real_hardware.ipynb</code> on a real backend.
         </p>

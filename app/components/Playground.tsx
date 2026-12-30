@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import MatrixRain from "./MatrixRain";
 import Home from "./Home";
 import Lab from "./Lab";
 import Game from "./Game";
@@ -21,7 +20,6 @@ export default function Playground() {
   const [page, setPage] = useState<Page>("home");
 
   // Deep links (#lab, #game, #runs, and #lab?c=...&n=2&s=1024 for a shared circuit)
-  // so a section or an exact circuit can be shared or reloaded.
   useEffect(() => {
     const read = () => {
       const raw = window.location.hash.replace("#", "");
@@ -43,28 +41,43 @@ export default function Playground() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <MatrixRain />
+      <header className="site-header">
+        <div className="site-header__inner">
+          <a
+            className="site-brand"
+            href="/"
+            aria-label="Quantum Playground home"
+          >
+            <span className="site-brand__text">
+              <span className="site-brand__name">Quantum Playground</span>
+              <span className="site-brand__tag">Build &middot; Simulate &middot; Learn</span>
+            </span>
+          </a>
+          <nav className="site-nav" aria-label="Main navigation">
+            {NAV.map(([key, label]) => (
+              <a
+                key={key}
+                className={`site-nav__link${page === key ? " is-active" : ""}`}
+                aria-current={page === key ? "page" : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  go(key);
+                }}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
       <main id="main" className="wrap" tabIndex={-1}>
-        <nav className="nav" aria-label="Sections">
-          {NAV.map(([key, label]) => (
-            <button
-              key={key}
-              className={page === key ? "btn primary" : "btn"}
-              aria-current={page === key ? "page" : undefined}
-              onClick={() => go(key)}
-            >
-              {label}
-            </button>
-          ))}
-        </nav>
-
         {page === "home" && <Home go={go} />}
         {page === "lab" && <Lab />}
         {page === "game" && <Game />}
         {page === "runs" && <Runs />}
 
         <p className="footer-note">
-          SIMULATOR ONLY. Real IBM hardware runs are documented in the repository notebooks.
+          Simulator only. Real IBM hardware runs are documented in the repository.
         </p>
       </main>
     </>

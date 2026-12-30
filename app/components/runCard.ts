@@ -1,8 +1,8 @@
 import { type Circuit, type Counts, sortedCounts } from "@/lib/quantum";
 
-const GREEN = "#00ff41";
-const DIM = "#00b32d";
-const LIGHT = "#9dffb5";
+const ACCENT = "#a85128";
+const DIM = "#c06a40";
+const LIGHT = "#e39c74";
 const MONO = '600 13px ui-monospace, "JetBrains Mono", monospace';
 
 /** Draw the downloadable run card (replaces qplay.render_snapshot). */
@@ -20,11 +20,11 @@ export function runCardDataUrl(
   const ctx = canvas.getContext("2d");
   if (!ctx) return "";
 
-  ctx.fillStyle = "#000000";
+  ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, W, H);
 
-  // ---------- circuit ----------
-  ctx.fillStyle = GREEN;
+  // ---------- circuit ---------- */
+  ctx.fillStyle = ACCENT;
   ctx.font = '600 15px ui-monospace, "JetBrains Mono", monospace';
   ctx.fillText("CIRCUIT", 40, 38);
 
@@ -36,7 +36,7 @@ export function runCardDataUrl(
   const maxCols = Math.max(1, Math.floor((W - x0 - 70) / colW));
   const visible = circuit.ops.slice(0, maxCols);
 
-  ctx.strokeStyle = "rgba(0,255,65,0.55)";
+  ctx.strokeStyle = "rgba(168,81,40,0.55)";
   ctx.lineWidth = 1;
   for (let q = 0; q < n; q++) {
     const y = top + q * wireH;
@@ -55,11 +55,11 @@ export function runCardDataUrl(
     const label = op.gate.toUpperCase();
     if (op.qubits.length === 1) {
       const y = yOf(op.qubits[0]);
-      ctx.fillStyle = "#020a02";
-      ctx.strokeStyle = GREEN;
+      ctx.fillStyle = "#fff";
+      ctx.strokeStyle = ACCENT;
       ctx.fillRect(cx - 17, y - 12, 34, 24);
       ctx.strokeRect(cx - 17, y - 12, 34, 24);
-      ctx.fillStyle = GREEN;
+      ctx.fillStyle = ACCENT;
       ctx.font = '600 11px ui-monospace, monospace';
       ctx.textAlign = "center";
       ctx.fillText(label, cx, y + 4);
@@ -69,22 +69,22 @@ export function runCardDataUrl(
     const controls = op.qubits.slice(0, -1);
     const target = op.qubits[op.qubits.length - 1];
     const ys = op.qubits.map(yOf);
-    ctx.strokeStyle = GREEN;
+    ctx.strokeStyle = ACCENT;
     ctx.beginPath();
     ctx.moveTo(cx, Math.min(...ys));
     ctx.lineTo(cx, Math.max(...ys));
     ctx.stroke();
     controls.forEach((q) => {
-      ctx.fillStyle = GREEN;
+      ctx.fillStyle = ACCENT;
       ctx.beginPath();
       ctx.arc(cx, yOf(q), 4, 0, Math.PI * 2);
       ctx.fill();
     });
     const ty = yOf(target);
-    ctx.fillStyle = "#020a02";
+    ctx.fillStyle = "#fff";
     ctx.fillRect(cx - 17, ty - 12, 34, 24);
     ctx.strokeRect(cx - 17, ty - 12, 34, 24);
-    ctx.fillStyle = GREEN;
+    ctx.fillStyle = ACCENT;
     ctx.font = '600 11px ui-monospace, monospace';
     ctx.textAlign = "center";
     const short = label === "SWAP" ? "SW" : label === "MCX" || label === "CCX" ? "X" : label;
@@ -98,8 +98,8 @@ export function runCardDataUrl(
     ctx.fillText(`+${circuit.ops.length - visible.length} more gates`, W - 150, top - 8);
   }
 
-  // ---------- histogram ----------
-  ctx.fillStyle = GREEN;
+  // ---------- histogram ---------- */
+  ctx.fillStyle = ACCENT;
   ctx.font = '600 15px ui-monospace, "JetBrains Mono", monospace';
   ctx.fillText(`RESULTS (${shots} shots, ${source})`, 40, 300);
 
@@ -113,7 +113,7 @@ export function runCardDataUrl(
   const slot = (plotR - plotL) / Math.max(1, items.length);
   const barW = Math.min(60, slot * 0.6);
 
-  ctx.strokeStyle = "rgba(0,255,65,0.25)";
+  ctx.strokeStyle = "rgba(168,81,40,0.25)";
   for (let t = 0; t <= 4; t++) {
     const yy = plotB - (plotH * t) / 4;
     ctx.beginPath();
@@ -131,7 +131,7 @@ export function runCardDataUrl(
     const p = it.count / total;
     const bx = plotL + slot * i + (slot - barW) / 2;
     const bh = Math.max(1, plotH * p);
-    ctx.fillStyle = GREEN;
+    ctx.fillStyle = ACCENT;
     ctx.fillRect(bx, plotB - bh, barW, bh);
     ctx.strokeStyle = LIGHT;
     ctx.strokeRect(bx, plotB - bh, barW, bh);
@@ -139,7 +139,7 @@ export function runCardDataUrl(
     ctx.font = '11px ui-monospace, monospace';
     ctx.textAlign = "center";
     ctx.fillText(`${Math.round(p * 100)}%`, bx + barW / 2, plotB - bh - 6);
-    ctx.fillStyle = "#b6ffc8";
+    ctx.fillStyle = "#1d1c1b";
     ctx.font = '12px ui-monospace, monospace';
     ctx.fillText(it.key, bx + barW / 2, plotB + 20);
     ctx.textAlign = "left";
