@@ -2692,3 +2692,362 @@ details.expander > * {
     padding: 8px 11px;
   }
 }
+
+/* ---------- Circuit Lab 3D + Grover's Treasure Hunt 3D ---------- */
+.lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+}
+.lab-grid > .stack {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.clab3d-shell,
+.gv3d-shell {
+  border: 1px solid var(--card-line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(109, 38, 21, 0.04), 0 18px 40px -28px rgba(109, 38, 21, 0.35);
+}
+.clab3d-shell {
+  margin-bottom: 1rem;
+}
+.gv3d-shell {
+  margin: 0.2rem 0 1.1rem;
+}
+.clab3d-stage {
+  height: 380px;
+}
+.gv3d-stage {
+  height: 450px;
+}
+.clab3d-stage .clab3d-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 4;
+  pointer-events: none;
+}
+.clab3d-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--line-soft);
+  background: var(--surface);
+}
+.gv3d-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--line-soft);
+  background: var(--surface);
+}
+.clab3d-readout,
+.gv3d-readout {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.clab3d-step,
+.gv3d-step {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+.clab3d-desc,
+.gv3d-desc {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-strong);
+}
+.clab3d-ctrls,
+.gv3d-ctrls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.clab3d-btn,
+.gv3d-btn {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  background: #fffdfb;
+  border: 1px solid var(--card-line);
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.clab3d-btn:hover:not(:disabled),
+.gv3d-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  background: var(--accent-wash-2);
+}
+.clab3d-btn.is-primary,
+.gv3d-btn.is-primary {
+  background: var(--accent);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
+.clab3d-btn.is-primary:hover:not(:disabled),
+.gv3d-btn.is-primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+  color: #fff;
+}
+.clab3d-btn:disabled,
+.gv3d-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.clab3d-btn:focus-visible,
+.gv3d-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.clab3d-btn--icon {
+  padding: 5px 10px;
+  font-size: 14px;
+  line-height: 1;
+}
+.clab3d-range,
+.gv3d-range {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* 3D labels for the circuit + Grover diagrams */
+.clab3d-tick {
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: rgba(254, 244, 236, 0.86);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+.clab3d-glyph {
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-strong);
+  background: rgba(255, 250, 245, 0.95);
+  border: 1px solid var(--card-line);
+  border-radius: 999px;
+  padding: 2px 6px;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px -5px rgba(109, 38, 21, 0.4);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.clab3d-glyph.is-done {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+.clab3d-glyph.is-active {
+  background: var(--accent);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
+.clab3d-now {
+  pointer-events: none;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent-strong);
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px -8px rgba(109, 38, 21, 0.7);
+}
+
+.gv3d-tag {
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  background: rgba(255, 250, 245, 0.95);
+  border: 1px solid var(--card-line);
+  border-radius: 999px;
+  padding: 3px 8px;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px -6px rgba(109, 38, 21, 0.4);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+.gv3d-tag.is-open {
+  opacity: 0.55;
+  color: var(--ink-muted);
+}
+.gv3d-tag.is-target {
+  background: var(--accent);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
+.gv3d-tag.is-neg {
+  background: #b5485c;
+  border-color: #8e3347;
+  color: #fff;
+}
+.gv3d-center {
+  pointer-events: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-strong);
+  background: rgba(254, 244, 236, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+.gv3d-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.gv3d-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gv3d-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--accent);
+  display: inline-block;
+}
+.gv3d-swatch--neg {
+  background: #b5485c;
+}
+.gv3d-swatch--zero {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff3e6;
+  border: 1.5px solid #c98a3a;
+}
+.gv3d-swatch--idle {
+  background: #d79a52;
+}
+
+@media (max-width: 640px) {
+  .clab3d-stage {
+    height: 330px;
+  }
+  .gv3d-stage {
+    height: 400px;
+  }
+  .clab3d-bar {
+    grid-template-columns: 1fr;
+  }
+  .clab3d-ctrls {
+    order: 2;
+  }
+  .clab3d-range {
+    order: 3;
+  }
+  .clab3d-now {
+    font-size: 9.5px;
+    padding: 2px 7px;
+  }
+  .clab3d-glyph {
+    font-size: 9.5px;
+    padding: 2px 5px;
+  }
+  .clab3d-tick {
+    font-size: 9px;
+    padding: 1px 5px;
+  }
+  .gv3d-tag {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+}
+
+/* label layer must let pointer events reach the canvas / OrbitControls */
+.lab3d-labels {
+  pointer-events: none;
+}
+.clab3d-stage .clab3d-hint,
+.gv3d-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 4;
+  pointer-events: none;
+}
+.gv3d-val {
+  font-size: 10px;
+  padding: 1px 6px;
+}
+.gv3d-tag.is-sel {
+  box-shadow: 0 0 0 2px var(--accent), 0 4px 10px -6px rgba(109, 38, 21, 0.4);
+}
+.gv3d-avg {
+  opacity: 0;
+  translate: -100% 0;
+}
+.gv3d-sel {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.gv3d-ctrls .gv3d-range {
+  flex: 1 0 100%;
+}
+@media (max-width: 640px) {
+  .gv3d-sel {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}
+.gv3d-caption {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-strong);
+  background: rgba(254, 244, 236, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 11px;
+  white-space: nowrap;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 12px -8px rgba(109, 38, 21, 0.4);
+}

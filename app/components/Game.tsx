@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import CircuitDiagram from "./CircuitDiagram";
+import Grover3D from "./Grover3D";
 import Histogram from "./Histogram";
 import { groverCircuit, groverIterations, runSim } from "@/lib/quantum";
 
@@ -38,24 +39,27 @@ export default function Game() {
   const boxes = boxesFor(game.n);
   const N = boxes.length;
 
-  const guess = (box: string) =>
-    setGame((prev) => {
-      if (prev.done || prev.opened.includes(box)) return prev;
-      const opened = [...prev.opened, box];
-      const guesses = prev.guesses + 1;
-      if (box === prev.secret) {
-        return {
-          ...prev,
-          opened,
-          guesses,
-          found: true,
-          done: true,
-          rounds: prev.rounds + 1,
-          total: prev.total + guesses,
-        };
-      }
-      return { ...prev, opened, guesses };
-    });
+  const guess = useCallback(
+    (box: string) =>
+      setGame((prev) => {
+        if (prev.done || prev.opened.includes(box)) return prev;
+        const opened = [...prev.opened, box];
+        const guesses = prev.guesses + 1;
+        if (box === prev.secret) {
+          return {
+            ...prev,
+            opened,
+            guesses,
+            found: true,
+            done: true,
+            rounds: prev.rounds + 1,
+            total: prev.total + guesses,
+          };
+        }
+        return { ...prev, opened, guesses };
+      }),
+    [],
+  );
 
   const grover = useMemo(() => {
     if (!game.done) return null;
@@ -80,8 +84,8 @@ export default function Game() {
 
       <div className="radio-row" role="radiogroup" aria-label="Difficulty">
         {[
-          ["2", "2 qubits &middot; 4 boxes"],
-          ["3", "3 qubits &middot; 8 boxes"],
+          ["2", "2 qubits · 4 boxes"],
+          ["3", "3 qubits · 8 boxes"],
         ].map(([value, label]) => (
           <label key={value}>
             <input
@@ -94,6 +98,16 @@ export default function Game() {
           </label>
         ))}
       </div>
+
+      <Grover3D
+        n={game.n}
+        secret={game.secret}
+        opened={game.opened}
+        done={game.done}
+        found={game.found}
+        confidence={grover?.topP}
+        onGuess={guess}
+      />
 
       {!game.done ? (
         <>

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import CircuitDiagram from "./CircuitDiagram";
+import CircuitLab3D from "./CircuitLab3D";
 import Histogram from "./Histogram";
 import { runCardDataUrl } from "./runCard";
 import { buildFromText, explain, runSim, statevectorLines } from "@/lib/quantum";
@@ -313,6 +314,7 @@ export default function Lab() {
 
           {result.kind === "ok" && (
             <>
+              <CircuitLab3D circuit={result.circuit} />
               <div className="card padded">
                 <CircuitDiagram circuit={result.circuit} />
               </div>
