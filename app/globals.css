@@ -2238,3 +2238,457 @@ details.expander > * {
     animation: none;
   }
 }
+
+/* ---------- 3D component lab (Three.js) ---------- */
+.lab3d-section {
+  width: 100%;
+  margin: 0 0 44px;
+}
+.lab3d-shell {
+  border: 1px solid var(--card-line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(109, 38, 21, 0.04), 0 18px 40px -28px rgba(109, 38, 21, 0.35);
+}
+.lab3d-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--surface);
+}
+.lab3d-tabs::-webkit-scrollbar {
+  display: none;
+}
+.lab3d-tab {
+  flex: none;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: #fffdfb;
+  border: 1px solid var(--card-line);
+  border-radius: 999px;
+  padding: 6px 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.lab3d-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  background: var(--accent-wash-2);
+}
+.lab3d-tab.is-active {
+  background: var(--accent);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
+.lab3d-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.lab3d-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+.lab3d-stage {
+  position: relative;
+  height: 540px;
+  background: radial-gradient(ellipse 70% 58% at 50% 40%, #fffbf6 0%, #fbeadb 55%, #f2d7c2 100%);
+  overflow: hidden;
+  user-select: none;
+}
+.lab3d-canvas {
+  position: absolute;
+  inset: 0;
+}
+.lab3d-canvas canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+}
+.lab3d-canvas canvas:active {
+  cursor: grabbing;
+}
+.lab3d-labels {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+.lab3d-label {
+  pointer-events: auto;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+  background: rgba(255, 250, 245, 0.94);
+  border: 1px solid var(--card-line);
+  border-radius: 999px;
+  padding: 5px 10px 5px 9px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 12px -6px rgba(109, 38, 21, 0.35);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.lab3d-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+.lab3d-label:hover {
+  border-color: var(--accent);
+  background: #fff;
+}
+.lab3d-label.is-active {
+  background: var(--accent);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
+.lab3d-label.is-active::before {
+  background: #fff;
+}
+.lab3d-label:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+.lab3d-tick {
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  background: rgba(254, 244, 236, 0.82);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+.lab3d--collapsed .lab3d-label {
+  opacity: 0;
+  pointer-events: none;
+}
+.lab3d-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-muted);
+  background: radial-gradient(ellipse at 50% 40%, #fffbf6, #f4dcc9);
+}
+.lab3d-hud {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  flex-wrap: wrap;
+}
+.lab3d-hint {
+  font-size: 11px;
+  color: var(--ink-muted);
+  background: rgba(254, 244, 236, 0.86);
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  padding: 4px 10px;
+  backdrop-filter: blur(6px);
+}
+.lab3d-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+  pointer-events: auto;
+}
+.lab3d-btn {
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: rgba(255, 252, 248, 0.94);
+  border: 1px solid var(--card-line);
+  border-radius: 999px;
+  padding: 5px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.lab3d-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  background: #fff;
+}
+.lab3d-btn.is-on {
+  background: var(--accent);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
+.lab3d-btn--accent:not(.is-on) {
+  border-color: var(--accent-icon);
+  color: var(--accent-ink);
+}
+.lab3d-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.lab3d-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  max-height: 540px;
+  overflow-y: auto;
+  padding: 18px 18px 16px;
+  border-left: 1px solid var(--line-soft);
+  background: var(--surface);
+}
+.lab3d-panel-head .lab3d-kicker {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  margin-bottom: 6px;
+}
+.lab3d-panel-head h3 {
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink-strong);
+  margin: 0 0 6px;
+}
+.lab3d-panel-head p {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin: 0;
+}
+.lab3d-part {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 12px 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  background: #fffdfb;
+}
+.lab3d-part-tag {
+  align-self: flex-start;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background: var(--accent-wash-2);
+  border: 1px solid var(--card-line);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.lab3d-part h4 {
+  font-size: 14.5px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--ink-strong);
+  margin: 2px 0 0;
+}
+.lab3d-part p {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin: 0;
+}
+.lab3d-specs {
+  margin: 6px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.lab3d-specs > div {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.lab3d-specs dt {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-faint);
+}
+.lab3d-specs dd {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ink);
+  font-weight: 500;
+}
+.lab3d-partlist {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.lab3d-list-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.lab3d-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.lab3d-chip {
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: #fffdfb;
+  border: 1px solid var(--card-line);
+  border-radius: 999px;
+  padding: 4px 9px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.lab3d-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  background: var(--accent-wash-2);
+}
+.lab3d-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
+.lab3d-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .lab3d-body {
+    grid-template-columns: 1fr;
+  }
+  .lab3d-stage {
+    height: 440px;
+  }
+  .lab3d-panel {
+    border-left: 0;
+    border-top: 1px solid var(--line-soft);
+    max-height: none;
+    overflow: visible;
+  }
+}
+@media (max-width: 520px) {
+  .lab3d-stage {
+    height: 380px;
+  }
+  .lab3d-hint {
+    display: none;
+  }
+  .lab3d-label {
+    font-size: 10px;
+    padding: 4px 8px 4px 7px;
+  }
+  .lab3d-tick {
+    font-size: 9px;
+    padding: 2px 5px;
+  }
+}
+
+/* ---------- 3D lab: category shelves ---------- */
+.lab3d-cats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 14px 14px 4px;
+  background: var(--surface);
+}
+.lab3d-cat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  font: inherit;
+  padding: 9px 12px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line-soft);
+  background: #fffdfb;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.lab3d-cat-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink-strong);
+}
+.lab3d-cat-blurb {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+.lab3d-cat:hover {
+  border-color: var(--accent);
+  background: var(--accent-wash-2);
+}
+.lab3d-cat.is-active {
+  background: var(--accent);
+  border-color: var(--accent-strong);
+  box-shadow: 0 10px 20px -14px rgba(109, 38, 21, 0.6);
+}
+.lab3d-cat.is-active .lab3d-cat-name {
+  color: #fff;
+}
+.lab3d-cat.is-active .lab3d-cat-blurb {
+  color: rgba(255, 255, 255, 0.82);
+}
+.lab3d-cat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.lab3d-cats + .lab3d-tabs {
+  padding-top: 10px;
+}
+@media (max-width: 560px) {
+  .lab3d-cats {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 12px 12px 2px;
+  }
+  .lab3d-cat {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 11px;
+  }
+}

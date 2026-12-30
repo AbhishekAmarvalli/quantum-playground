@@ -6,6 +6,7 @@ import EntanglementViz from "./EntanglementViz";
 import GroverStepViz from "./GroverStepViz";
 import QuantumComputerViz from "./QuantumComputerViz";
 import QuantumChipViz from "./QuantumChipViz";
+import Lab3D from "./Lab3DView";
 import { buildFromText } from "@/lib/quantum";
 
 type VizCard = {
@@ -114,6 +115,8 @@ export default function FeaturedVisualizations() {
           </article>
         ))}
       </div>
+
+      <Lab3D />
     </section>
   );
 }
