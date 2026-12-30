@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Histogram from "./Histogram";
 import FeaturedVisualizations from "./FeaturedVisualizations";
-import { buildFromText, runSim } from "@/lib/quantum";
+import { buildFromText, runSim, type Counts } from "@/lib/quantum";
 import { GITHUB_URL, LINKEDIN_URL, NAME, PRESETS, REPO_URL, type Page } from "@/lib/site";
 
 const STEPS = [
@@ -12,8 +12,16 @@ const STEPS = [
   ["03", "LEARN", "See the results as a chart, with a plain-English explanation."],
 ];
 
+const BELL = buildFromText("h 0\ncx 0 1", 2);
+
 export default function Home({ go }: { go: (page: Page) => void }) {
-  const [bellCounts] = useState(() => runSim(buildFromText("h 0\ncx 0 1", 2), 1024));
+  // Deterministic initial counts keep server and client markup identical;
+  // the live random sample is drawn after hydration.
+  const [bellCounts, setBellCounts] = useState<Counts>({ "00": 512, "11": 512 });
+
+  useEffect(() => {
+    setBellCounts(runSim(BELL, 1024));
+  }, []);
 
   return (
     <>
@@ -46,6 +54,8 @@ export default function Home({ go }: { go: (page: Page) => void }) {
             ▶ Hardware Runs
           </button>
         </div>
+
+        <FeaturedVisualizations />
 
         <h3>&gt; Try a Circuit in One Click</h3>
         <div className="featured-grid">
@@ -96,8 +106,6 @@ export default function Home({ go }: { go: (page: Page) => void }) {
             <p className="small">Open the Circuit Lab to change the circuit yourself.</p>
           </div>
         </div>
-
-        <FeaturedVisualizations />
 
         <div className="section-head" style={{ marginTop: "2.5rem" }}>
           <h2>&gt; About</h2>

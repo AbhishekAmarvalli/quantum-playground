@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import BlochSphere from "./BlochSphere";
 import StateVectorViz from "./StateVectorViz";
 import EntanglementViz from "./EntanglementViz";
@@ -12,7 +11,8 @@ type VizCard = {
   tag: string;
   title: string;
   desc: string;
-  component: React.ReactNode;
+  node: React.ReactNode;
+  wide?: boolean;
 };
 
 const VIZS: VizCard[] = [
@@ -20,75 +20,57 @@ const VIZS: VizCard[] = [
     id: "bloch",
     tag: "Single Qubit",
     title: "Bloch Sphere",
-    desc: "See the qubit state vector on the Bloch sphere as you add gates.",
-    component: <BlochSphere circuit={buildFromText("h 0", 1)} angle={25} />,
+    desc: "Click gates to rotate the qubit and watch its state vector move on the sphere.",
+    node: <BlochSphere circuit={buildFromText("h 0", 1)} />,
   },
   {
     id: "statevector",
-    tag: "Superposition",
+    tag: "Superposition & Phase",
     title: "State Vector",
-    desc: "Probability amplitudes and complex-plane view of the quantum state.",
-    component: <StateVectorViz circuit={buildFromText("h 0\ncx 0 1", 2)} />,
+    desc: "Measurement probabilities as bars, and each amplitude drawn as an arrow on the complex plane.",
+    node: <StateVectorViz circuit={buildFromText("h 0\nt 0\ncx 0 1", 2)} />,
   },
   {
     id: "entanglement",
     tag: "Entanglement",
     title: "Bell State",
-    desc: "Two qubits become perfectly correlated — measuring one tells you the other.",
-    component: <EntanglementViz circuit={buildFromText("h 0\ncx 0 1", 2)} />,
+    desc: "Two qubits become perfectly correlated — measuring one instantly tells you the other.",
+    node: <EntanglementViz circuit={buildFromText("h 0\ncx 0 1", 2)} />,
   },
   {
     id: "grover",
     tag: "Grover Search",
-    title: "Grover&apos;s Algorithm",
-    desc: "Step through the oracle and diffusion to find a hidden item faster than classical search.",
-    component: <GroverStepViz secret="11" n={2} />,
+    title: "Grover’s Algorithm",
+    desc: "Step through the initial superposition, the oracle phase flip, and the diffusion that amplifies the answer.",
+    node: <GroverStepViz secret="11" n={2} />,
+    wide: true,
   },
 ];
 
 export default function FeaturedVisualizations() {
-  const [activeId, setActiveId] = useState<string | null>(null);
-
   return (
-    <section className="fviz-section">
+    <section className="fviz-section" id="visualizations">
       <div className="fviz-head">
+        <span className="fviz-eyebrow">Live quantum models</span>
         <h2>&gt; Interactive Visualizations</h2>
         <p>
-          Step through the quantum mechanics behind each algorithm. Pick one to explore.
+          Working diagrams that run in your browser — change gates on the Bloch sphere, read amplitudes
+          on the complex plane, and step through Grover&apos;s search.
         </p>
       </div>
 
       <div className="fviz-grid">
         {VIZS.map((v) => (
-          <a
-            key={v.id}
-            className={`fviz-card${activeId === v.id ? " fviz-active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              setActiveId(activeId === v.id ? null : v.id);
-            }}
-          >
-            <span className="fviz-tag">{v.tag}</span>
-            <span className="fviz-title">{v.title}</span>
-            <p className="fviz-desc">{v.desc}</p>
-          </a>
+          <article key={v.id} className={`fviz-card${v.wide ? " fviz-card--wide" : ""}`}>
+            <header className="fviz-card-head">
+              <span className="fviz-tag">{v.tag}</span>
+              <h3 className="fviz-title">{v.title}</h3>
+              <p className="fviz-desc">{v.desc}</p>
+            </header>
+            <div className="fviz-stage">{v.node}</div>
+          </article>
         ))}
       </div>
-
-      {activeId && (
-        <div className="fviz-detail">
-          <button
-            className="fviz-close"
-            onClick={() => setActiveId(null)}
-            aria-label="Close visualization"
-          >
-            ✕
-          </button>
-          <div className="fviz-detail-body">
-            {VIZS.find((v) => v.id === activeId)?.component}
-          </div>
-        </div>
-      )}
     </section>
   );
 }
