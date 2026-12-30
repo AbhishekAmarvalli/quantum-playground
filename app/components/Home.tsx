@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Histogram from "./Histogram";
+import FeaturedVisualizations from "./FeaturedVisualizations";
 import { buildFromText, runSim } from "@/lib/quantum";
 import { GITHUB_URL, LINKEDIN_URL, NAME, PRESETS, REPO_URL, type Page } from "@/lib/site";
 
@@ -95,6 +96,8 @@ export default function Home({ go }: { go: (page: Page) => void }) {
             <p className="small">Open the Circuit Lab to change the circuit yourself.</p>
           </div>
         </div>
+
+        <FeaturedVisualizations />
 
         <div className="section-head" style={{ marginTop: "2.5rem" }}>
           <h2>&gt; About</h2>
