@@ -4,6 +4,8 @@ import BlochSphere from "./BlochSphere";
 import StateVectorViz from "./StateVectorViz";
 import EntanglementViz from "./EntanglementViz";
 import GroverStepViz from "./GroverStepViz";
+import QuantumComputerViz from "./QuantumComputerViz";
+import QuantumChipViz from "./QuantumChipViz";
 import { buildFromText } from "@/lib/quantum";
 
 type VizCard = {
@@ -47,6 +49,25 @@ const VIZS: VizCard[] = [
   },
 ];
 
+const MACHINE_VIZS: VizCard[] = [
+  {
+    id: "fridge",
+    tag: "How it works",
+    title: "Inside a Quantum Computer",
+    desc: "Follow one calculation from room-temperature control electronics down into a dilution refrigerator at ~15 mK — and back out as a bitstring.",
+    node: <QuantumComputerViz />,
+    wide: true,
+  },
+  {
+    id: "chip",
+    tag: "Quantum Chip",
+    title: "The QPU Die",
+    desc: "A stylized quantum processor: cross-shaped transmon qubits, tunable couplers, readout resonators and a shared feedline. Select qubits and fire gates.",
+    node: <QuantumChipViz />,
+    wide: true,
+  },
+];
+
 export default function FeaturedVisualizations() {
   return (
     <section className="fviz-section" id="visualizations">
@@ -61,6 +82,28 @@ export default function FeaturedVisualizations() {
 
       <div className="fviz-grid">
         {VIZS.map((v) => (
+          <article key={v.id} className={`fviz-card${v.wide ? " fviz-card--wide" : ""}`}>
+            <header className="fviz-card-head">
+              <span className="fviz-tag">{v.tag}</span>
+              <h3 className="fviz-title">{v.title}</h3>
+              <p className="fviz-desc">{v.desc}</p>
+            </header>
+            <div className="fviz-stage">{v.node}</div>
+          </article>
+        ))}
+      </div>
+
+      <div className="fviz-head fviz-head--sub" id="quantum-computer">
+        <span className="fviz-eyebrow">Inside the machine</span>
+        <h2>&gt; The Quantum Computer &amp; Its Chip</h2>
+        <p>
+          Walk through the cryostat that keeps qubits cold, then zoom onto the processor die and run
+          gates with pulses of your own.
+        </p>
+      </div>
+
+      <div className="fviz-grid">
+        {MACHINE_VIZS.map((v) => (
           <article key={v.id} className={`fviz-card${v.wide ? " fviz-card--wide" : ""}`}>
             <header className="fviz-card-head">
               <span className="fviz-tag">{v.tag}</span>
